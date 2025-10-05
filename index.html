@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EliteMotors — Autos y Motos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Simple SVG logo -->
+        <svg width="46" height="46" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#0b76ff"/>
+              <stop offset="1" stop-color="#485769"/>
+            </linearGradient>
+          </defs>
+          <rect rx="18" width="128" height="128" fill="url(#g1)"/>
+          <path d="M24 86 L104 86 L96 58 L32 58 Z" fill="#fff" opacity="0.95"/>
+          <circle cx="44" cy="92" r="8" fill="#fff"/>
+          <circle cx="84" cy="92" r="8" fill="#fff"/>
+          <text x="64" y="46" font-size="24" fill="#fff" font-family="Verdana" text-anchor="middle" font-weight="700">E</text>
+        </svg>
+        <div class="brand-text">
+          <h1>EliteMotors</h1>
+          <p class="tag">Autos & Motos — Venta</p>
+        </div>
+      </div>
+      <nav class="top-actions">
+        <button id="exportBtn" title="Exportar CSV">Exportar CSV</button>
+        <button id="favViewBtn" title="Ver favoritos">Favoritos (<span id="favCount">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <aside class="filters">
+      <h2>Filtros</h2>
+      <label>Buscar</label>
+      <input id="search" placeholder="Marca, modelo, año..." />
+      <label>Tipo</label>
+      <select id="typeFilter">
+        <option value="Todos">Todos</option>
+        <option value="Carro">Carro</option>
+        <option value="Moto">Moto</option>
+      </select>
+      <label>Marca</label>
+      <select id="brandFilter">
+        <option value="Todos">Todos</option>
+      </select>
+      <label>Precio mínimo (USD)</label>
+      <input id="minPrice" type="number" value="0" />
+      <label>Precio máximo (USD)</label>
+      <input id="maxPrice" type="number" value="1000000" />
+      <label>Ordenar</label>
+      <select id="sortBy">
+        <option value="relevance">Relevancia</option>
+        <option value="price-asc">Precio: menor primero</option>
+        <option value="price-desc">Precio: mayor primero</option>
+        <option value="year-desc">Año: más nuevo</option>
+      </select>
+      <button id="resetFilters">Restablecer filtros</button>
+    </aside>
+
+    <section class="catalog">
+      <div class="toolbar">
+        <div id="resultsCount">Mostrando 0 vehículos</div>
+      </div>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button id="closeModal" class="close">Cerrar ×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <small>EliteMotors © <span id="year"></span> — Proyecto universitario • Enfocado en venta y catálogo</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
